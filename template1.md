@@ -1,113 +1,151 @@
-Welcome to the Wiki 
+# {{ PROJECT_TITLE }}
 
-This repository serves as the foundation for reporting and analyzing internal data at . It leverages modern data infrastructure, cloud services, and automation to handle data extraction, transformation, and visualization. 
+This repository is dedicated to managing {{ PROJECT_DESCRIPTION }}. It encompasses the infrastructure, workflows, and tools required to extract, transform, and visualize data efficiently.
 
- 
+> **Replace all curly-braced placeholders (e.g., `{{ PROJECT_TITLE }}`) with your project-specific values.**
 
-📚 Table of Contents 
+---
 
-[Project Data Workflow for ](https://usc-word-edit.officeapps.live.com/we/LINK_TO_WORKFLOW_PAGE) 
+## 📚 Table of Contents
 
-A detailed guide on extracting, transforming, and visualizing data using and BI (Business Intelligence) tools like . 
+- [Overview](#overview)
+- [Folder Structure](#folder-structure)
+- [Technology Stack](#technology-stack)
+- [Key Features](#key-features)
+- [Getting Started](#getting-started)
+- [Contributing](#contributing)
+- [License](#license)
 
-[Project Folder Structure and Naming Convention](https://usc-word-edit.officeapps.live.com/we/LINK_TO_STRUCTURE_PAGE) 
+---
 
-Explains the folder organization, file naming conventions, and resource naming standards for clarity and maintainability. 
+## Overview
 
-[Project Technology Stack](https://usc-word-edit.officeapps.live.com/we/LINK_TO_TECH_STACK_PAGE) 
+The `{{ REPO_NAME }}` repository is designed to:
 
-An overview of the tools, frameworks, and services powering the repository, including , , and automation solutions. 
+- Extract data from {{ DATA_SOURCES }} using **{{ EXTRACTION_TOOLS }}**.
+- Transform and model data with **{{ TRANSFORMATION_TOOLS }}**.
+- Store data in **{{ STORAGE_PLATFORM }}** for optimized analytics.
+- Visualize the data using **{{ BI_TOOLS }}** and other BI tools.
 
- 
+This repository leverages **{{ INFRASTRUCTURE_AS_CODE_TOOLS }}** to manage infrastructure as code, ensuring consistency across environments.
 
-🚀 Key Features 
+---
 
-1. Data Workflows 
+## Folder Structure
 
-Extract data from using . 
+The repository is organized into modular components to enhance maintainability and scalability:
 
-Transform and model data using . 
+```
+{{ REPO_NAME }}/
+├── backend.tf
+├── providers.tf
+├── README.md
+├── terraform.tfvars
+├── terragrunt_root.hcl
+├── variables.tf
+├── versions.tf
+├── deploy-role/
+│   ├── component.tfvars
+│   ├── infrastructure/
+│   │   ├── ir-deployment-role.tf
+│   │   ├── locals.tf
+│   │   ├── README.md
+│   │   ├── config/
+│   │   └── tests/
+├── glue-table-patcher/
+│   ├── app/
+│   └── infrastructure/
+├── salesforce-appflow/
+│   ├── datamaps/
+│   └── infrastructure/
+├── salesforce-datasets/
+│   └── infrastructure/
+```
 
-Store data in in optimized formats like . 
+### Key Folders
 
-Visualize data with BI tools such as . 
+- **deploy-role/**: Contains IAM roles and policies for managing deployments.
+- **glue-table-patcher/**: Automates updates and patching for {{ DATA_PLATFORM }} tables.
+- **{{ ADDITIONAL_FOLDER_1 }}/**: {{ ADDITIONAL_FOLDER_1_DESC }}
+- **{{ ADDITIONAL_FOLDER_2 }}/**: {{ ADDITIONAL_FOLDER_2_DESC }}
+- **salesforce-appflow/**: Configures data flow integrations for data extraction.
+- **salesforce-datasets/**: Defines datasets and table schemas for source data.
 
-2. Folder Structure and Best Practices 
+---
 
-Organized into modular components for easy navigation. 
+## Technology Stack
 
-Naming conventions ensure consistency and clarity. 
+This repository uses the following tools and platforms:
 
-for infrastructure as code (IaC). 
+### **Infrastructure as Code (IaC)**
+- **Terraform**: Defines and provisions infrastructure.
+- **Terragrunt**: Simplifies Terraform configurations and manages dependencies.
 
-3. Technology Stack 
+### **Data Integration**
+- **{{ EXTRACTION_TOOLS }}**: Extracts data from {{ DATA_SOURCES }}.
+- **{{ STORAGE_PLATFORM }}**: Stores raw and processed data.
 
-Cloud Platform:  
+### **Data Transformation**
+- **dbt (Data Build Tool)**: 
+  - Transforms raw data into structured, analytics-ready models using SQL-based transformations.
+  - Integrates with the {{ METADATA_CATALOG }} to manage metadata and uses {{ STORAGE_PLATFORM }} as a storage layer for both raw and transformed data.
+  - dbt models are stored in the `models/` directory and include transformations for datasets like `{{ EXAMPLE_DATASET_1 }}` and `{{ EXAMPLE_DATASET_2 }}`.
 
-Services include . 
+### **Data Visualization**
+- **{{ BI_TOOLS }}**: Provides dashboards and analytics.
 
-Data Transformation:  
+### **Automation**
+- **GitHub Actions**: Automates CI/CD workflows and security scans.
 
-Used to transform raw data into structured, analytics-ready models using . 
+---
 
-Automation: for CI/CD and security scans. 
+## Key Features
 
-Security Tools: . 
+- **Modular Folder Structure**: Organized for scalability and maintainability.
+- **Automated Data Workflows**: From data extraction to visualization.
+- **Consistent Naming Conventions**: Ensures clarity across resources.
+- **Security Features**: Includes IAM policies and security/vulnerability scanning.
 
- 
+---
 
-🛠️ Standards and Conventions 
+## Getting Started
 
-Naming Conventions 
+1. **Clone the Repository**
+   ```bash
+   git clone {{ REPO_CLONE_URL }}
+   cd {{ REPO_NAME }}
+   ```
 
-Use format: <EXAMPLE_NAMING_CONVENTION> (e.g., <EXAMPLE>). 
+2. **Install Dependencies**
+   - Install Terraform (>= {{ TERRAFORM_VERSION }})
+   - Install Terragrunt (>= {{ TERRAGRUNT_VERSION }})
 
-Naming: (e.g., <EXAMPLE>). 
+3. **Set Up {{ CLOUD_PROVIDER }} Credentials**
+   Ensure your {{ CLOUD_PROVIDER }} credentials are properly configured.
 
-Descriptive aliases for tables (e.g., <EXAMPLE_ALIAS>). 
+4. **Deploy Infrastructure**
+   Use Terragrunt to deploy the infrastructure:
+   ```bash
+   terragrunt apply
+   ```
 
-Branching Strategy 
+5. **Run dbt Models**
+   Follow instructions in the `dbt/` folder to transform data.
 
-Feature branches: feature/<name> 
+---
 
-Bug fixes: bugfix/<name> 
+## License
 
-Refactoring: refactor/<name> 
+This project is licensed under the [{{ LICENSE_TYPE }}](LICENSE).
 
-Pull Request Guidelines 
+---
 
-Use descriptive titles (e.g., feature: add <FEATURE_NAME>). 
+## 📄 Additional Documentation
 
-Validate all plans before merging. 
+For more details, visit the [GitHub Wiki]({{ WIKI_URL }}) for:
 
- 
+- [Project Data Workflow]({{ WIKI_WORKFLOW_URL }})
+- [Folder Structure and Naming Convention]({{ WIKI_FOLDER_URL }})
+- [Technology Stack]({{ WIKI_TECH_URL }})
 
-📊 Example Workflow: Data 
-
-Extraction: 
-
-Use to extract data to .  
-
-Storage: 
-
-Data is saved in under the prefix <PREFIX_PATH>.  
-
-Transformation: 
-
-Transform raw data into structured models using .  
-
-Visualization: 
-
-Build dashboards in BI tools using datasets like <DATASET_EXAMPLE>. 
-
- 
-
-📜 Additional Resources 
-
-[Documentation](https://usc-word-edit.officeapps.live.com/we/IAC_TOOL_DOCS_LINK)  
-
-[Overview](https://usc-word-edit.officeapps.live.com/we/ETL_SERVICE_DOCS_LINK)  
-
-[Documentation](https://usc-word-edit.officeapps.live.com/we/TRANSFORMATION_TOOL_DOCS_LINK)  
-
-[Documentation](https://usc-word-edit.officeapps.live.com/we/BI_TOOL_DOCS_LINK)
+---
